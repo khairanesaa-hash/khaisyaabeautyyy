@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Khaisya Beauty</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css"/>
+    <link rel="script" href="script.js">
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <h1>khaisya beauty</h1>
+    </div>
+
+    <div class="search-box">
+      <input type="text" placeholder="search...">
+    </div>
+
+    <div class="icons">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <i class="fa-solid fa-circle-user"></i>
+    </div>
+  </header>
+
+  <!-- MENU -->
+  <nav class="menu">
+    <a href="#">HOME</a>
+    <a href="#">PACKAGES</a>
+    <a href="#">CONTACT</a>
+  </nav>
+
+  <!-- HERO -->
+ <div class="hero-section">
+    <picture>
+        <source media="(max-width:768px)" srcset="karina-mobile.jpg">
+        <img src="karina1.jpeg" alt="Banner">
+    </picture>
+
+    <div class="hero-text">
+        ...
+    </div>
+</div>
+
+  <!-- BRAND -->
+  <section class="brands-section">
+    <h2>Shop by Brands</h2>
+
+    <div class="brand-list">
+
+      <div class="brand-card clickable-brand" data-brand="armani">
+        <img src="https://th.bing.com/th/id/OIP.9LIQWHH8ARD5OEHPP4i7DQHaFj?w=231&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+        <p>Click to view collection</p>
+      </div>
+
+      <div class="brand-card clickable-brand" data-brand="rare">
+        <img src="https://images.ctfassets.net/o168wnc4ptip/5rLLK1dGKr9whkuUKSfllS/d971c9be79bf635f1839ca5328a32a5f/EST_WEBSITE_Case-Study_Rare-Beauty-2.jpg">
+        <p>Click to view collection</p>
+      </div>
+
+      <div class="brand-card clickable-brand" data-brand="time">
+        <h1>TIME PHORIA</h1>
+        <p>Click to view collection</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MODAL PRODUCT -->
+  <div class="modal" id="productModal">
+
+    <div class="modal-content">
+
+      <span class="close-btn">&times;</span>
+
+      <div class="modal-header">
+        <h2 id="modalTitle">Collection</h2>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal" id="checkoutModal">
+
+    <div class="modal-content checkout-content">
+
+      <span class="close-checkout">&times;</span>
+
+      <h2>Shopping Address</h2>
+
+      <div class="input-group">
+        <label>Name</label>
+        <input type="text" placeholder="First & Last Name">
+      </div>
+
+      <div class="input-group">
+        <label>Address</label>
+        <input type="text" placeholder="Apartment, Suite, etc.">
+      </div>
+
+      <div class="row">
+        <div class="input-group">
+          <label>City</label>
+          <input type="text">
+        </div>
+
+        <div class="input-group">
+          <label>State</label>
+          <select>
+            <option>DKI Jakarta</option>
+            <option>Jawa Barat</option>
+            <option>Jawa Timur</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>Zip</label>
+          <input type="text">
+        </div>
+      </div>
+
+      <h2 class="payment-title">Payment Method</h2>
+
+      <div class="payment-methods">
+        <div class="payment" data-method="cod">
+          💵 COD
+        </div>
+      </div>
+
+      <button class="order-btn" id="placeOrderBtn">
+        Place Order
+      </button>
+
+    </div>
+  </div>
+
+  <div class="thankyou-page" id="thankyouPage" style="display: none;">
+
+    <div class="thankyou-box">
+
+        <img src="karina2.jpeg" class="brand-ambassador">
+
+        <h1>Thank You!</h1>
+
+        <p>Your order is being processed.<br>
+Please prepare the exact amount of cash according to your total purchase.</p>
+
+        <button class="back-home" >
+            Kembali ke Home
+        </button>
+
+    </div>
+
+</div>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <h2>khaisya beauty</h2>
+    <p>All rights reserved - 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+<script>
+    const brandData = {
+  armani: {
+    title: "Armani Collection",
+    products: [
+      {
+        name: "Primer",
+        price: "Rp667.700",
+        img: "armani1.jpg"
+      },
+      {
+        name: "Mascara",
+        price: "Rp850.000",
+        img: "data:image/webp;base64,UklGRswFAABXRUJQVlA4IMAFAABQKgCdASrnADMBPp1MoE2lo6KpILK44SATiWlu3wkxd/6FZ8uF25mO3kuNrD7+hz/reYn6e/Xf4Bv1q/43XL9DP9sAr5axjxGkjHiNJGPEjo8tYyajHiR0eWsW/P8YweaO5Xotebm+rqaQvLatwVzahPpnh4Z4PUTSRajQt+aRFn0oGahLbtfO+2yOoFCxdw+ZHjkeSD5qbwbMIambhgzEbHR+3F/lSj4R/WO4vaY8U64QT6A52ylJpW1rxHW809dfgPjdsoYVWc659e5ciEB59aFhBw1+ErNqPHpOWjtzsqgZ28gsHvx7NbdVX1cZGkjHjHl4F0csBB4B9Qf/RtqFFSXrvVu4iFpFEbo1g4sc+ImkjHzshbEslE2ZexMzOIUEqtLtB5nHyiarP/t99ZMPC3m6SMfFKoEOVdIyjnLIbSzPCOvN0kY8RuE2upV2UJ2f1QcW6y3ym97XkAD+92ugQEA9KWQ/v4+yc1Q6DbVLCFdASeDac85uw2SdVszoPVJ9r/xej5vxtLLeogpretuvuvnGfTkjHOIsIYYfuWBta+HVrGo2o0fdyzM9hnXKG45e1LzpZkUgsEolJASUnLewKSsQJ+ZJ/OjnTm3r8tI7vVdRHoNBiEIQY+WMx+Fmy2phuR8wfLsGOv/kmka/3VCxv8H0W/B4fOLtvw6ZNVjwYKkTpgVczxREIyTG0y8oaAKraoEqVpjkxG4F5P7rsS/6GuLUXsT3C1G8qsFOjUdeCa+Ws/tfVUreeODgn39wXPAKU9bYTxb8VbVMp1u7LdwFvtlmsHQ1Moc/pe89oDyRw0TZxhxa1Um1Rms594PlphpLmbs2j+BVsJ7TYcYQkt0xwi/rGZlueX2xhupGGaugh2bQzxufmZF42+Nv2H3i6ZavrVv52ss3ja5UI/sBSBmDpHb6C+vAIqrUhMjfsEf0fzB9P32FQYkUOT6JpP5Ih/V5O1L+4Fi54qYAmfmPgOtiPyTUJyGL0GrcBSv3smeKG+K/E9r5bC0OGyjMUsC/MCh+4AP9wtOfRK3qumTppPw2JST96q6npi4+a2cgjQueA/LicZ4K8GZVjt0ymWuopU6UZxTS13CKgwWZFliFQo7TaGH5FJiAYp47x7m2pa8/ymk2CLy8gGT+DNUqYuxHJBuxQRacw4HKDOZn1vuMV4c39MFjXNGtWt3EaDwShw1N72RiM1VweVzzwiNMjB4Nr5rdQJWFHriYXyt8zz99ScChg9oSLgBow5GwdZzGJoggWtZDnWxjaEJba+4vVAyCrk64E898vuFCviQMLjQ1jtidBFNPRAvzB3RigiDgJMFICKPFYPv/Bo+eqcfVsS724Be32Y/4Doh63mdFzxrQBmjy8Qe2nz6JF2ZuvCHMDe8uBZ27G0FsXor5uZKWF/mfn0VqH8mNoVNYiFi7Wf+oOqlB0E/tp7G7twjwWwK7/M+mTj4+H5c51vm0coun/TnI9m+IQWQwMQKE2Vp842K3lragWihqgu63FB5W0f39lYV2ppCO8Gk9S2dBQ8a5vaQJAu40xiFNEXfqvSiLG56O2AidRVCgXDUduD5kjav7sxlrzrllSw40MgaM0WMYCRS1WuCgjYexAg//TG51rQa0//dKOlX8+vq46Moef0bbhm6htmAex0dc5oAjEUEepvUnRs5Bm5HaH9KjQOpTms5ce3WmMsLejPM7O2UC5dZv6CP4yTBaVT7b9ti9SpZBIlzpvW8oWaBPWHLH98d/2uC0HrVFIe3vLGW75HfqLVhswxziFKmNMNwD43GJox4ra4DWPPoGP7jFWeoMPAOh2OEJQhAOvmYmN3gLKaML1+lu/iNX4ABEwuOUDumcfTXC5tE2wmr/NyQRejNYEvBehl4BVZYo/ul+HAnnvKPb4wDEfJkhgjhoiHbuVMk449Mh4u5u7T0vxef+IsxcYzwQbiTM4/YXiU1CgAAy+W9G5Y/mIyAAAA=="
+      },
+      {
+        name: "Setting Spray",
+        price: "Rp400.000",
+        img :"https://th.bing.com/th/id/OIP.WCFVHC426XdqO2J55YYCpQHaHa?w=158&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+      },
+      {
+        name: "Skintint",
+        price: "Rp1.200.000",
+        img: "armani1.jpg"
+      },
+      {
+        name: "Blush",
+        price: "Rp500.000",
+        img: "armani1.jpg"
+      },
+      {
+        name: "Eyeshadow",
+        price: "Rp950.000",
+        img: "https://th.bing.com/th/id/OIP.7MfthYKCWQAtWryIBw3QTAHaHa?w=187&h=187&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+      }
+    ]
+  },
+
+  rare: {
+    title: "Rare Beauty Collection",
+    products: [
+      {
+        name: "Liquid Blush",
+        price: "Rp290.000",
+        img: "data:image/webp;base64,UklGRooEAABXRUJQVlA4IH4EAAAQIwCdASrKAMsAPp1Mn0ylpCMipPMZSLATiWdu3V5XKWyEOLTLoYbTJa+VFCCSQjN2UuVFncmwwh40p8R7bddllzIwPdPcjP39nCxpCmGcLeYbuVT7QY9InX1W0uRNkTQOPsFZeptSh/85F16FQPtX1LtglJZ9p+8Y8eszEqUgjXC7BJDz3W2JZrEoImA41NjkSIjTvyXTeCXEWihEb6pVDIO7Lfl+0mMXQhcpnOG2AlP/sDOkBoCp5jNQzjIztG5YAiu9AeW5f1i37YPc5WBnWtcBdYlYE/aonlY/7P39tAnKbwl+lRwhfSNi8PWCSmRnaatE2YAJgPg57CwRzr8GboWLgdqVqz3okrfm51pPqTMtRBvuE7imGVdbgakwpuYAAP7zwzA3rQTJNJByNwtAhwYgKBSqbh8Wcn09HC0wUZGWetUCGI30Wva1t71FUUn4mmE8PjZGWbV4Pwf8HMKNqVA5vuly0pkL5eYDXvl9VL8jUzMbQGKKOEXmWD038rZhImtwlCoWHn0xjf78W9SWQQTu5CeNC8GiM1rDRzj+f+ajGw++bXzNQgYBOwCBuPoiyP4ZfbMNuiIm91g8UglQ9+aChkUpP6v0yWcDiGHI2BccsLIwr4eBxK8+LwwZJbr17dQ+Fkj2cZgC40YLZFHextOUqwGejhHihqVy9VOVq1+qAdp7sO840aXoyfmyN9RQ+nYSVbpNr+MERWiBhrBrIaEjFeQLPa5UUhRvRnFekodaXXvzkHAfDqaEHpHtvcW1xtRma3njbrwZhxjfY4JQ9E11UG5oFRWQLWEEIj4ZmCAuOGlmT3Z5rTPyxg3BcGrwx1dRLxqxvJwB6T+QlslKAzO0UBxguc+tdXs+JKdu7lmr3BDr7HGbJG9As4uBjo0tjS1+SacDHF//ai4MnPb2o6m6SGX62eksAOTN2SoxnDlww8TKol+5k8f/Yh0ZQAu6VG66E6GY310LzWXTnRWfywh/44AMrw7EwO0o+BHAU94XHCb12dh3sFBs6OtZNHuSnjc62QSYR3W2ws37GlYp977JaQrjxeo+gPYg9Jl6Z88B11K+ymg9HAEGS6QktNeuLfimShEOLbJgy9x8DeJ3JpB+xmWW8eNQTlFvMKB778Aq29XJwWSDFG1xfummkgKHb22h6WG1yhjdz8KNTB+cU4agUXYTembWL5n7KhWpq3Pu7RD1CmFUKlZV1Zauo93jvw+b6PNOiRbwR7hU0h3G0vQ86bR1J1EjOZn7/2L0/sC9Mir6QuZMLjLW6nHPgp/6GvwRcJys6/dV49iQnuYbJrMt0C8tbqKLTInMkiI3Sg8YKViE2UL4GtOIiJd7d8qN8ZwHvEM7WafhuDdhgThhBSPQN4VrCKVvhdDQL43vJ2ObbkluGcI6hSNMNNIPNM90p25TUE+sI3+oX/9j5nb27LIamo1V4wAZrmEY+0wZhTIt+BsIK6bMzBuplmCCd4Tkxw2/pBK3bwWJ6G0/knt1b0VxIs0hjnuSss83+eYhsD/b3rskFY86TQxPAAAA"
+      },
+      {
+        name: "Tinted Lip Oil",
+        price: "Rp250.000",
+        img: "https://th.bing.com/th/id/OIP.uX-SfDZEoMPO4D2P2jc5EwHaHa?w=206&h=206&c=7&r=0&o=7&pid=1.7&rm=3"
+      },
+      {
+        name: "Highlighter",
+        price: "Rp200.000",
+        img: "https://th.bing.com/th/id/OIP.zjUuuYA7cSf_oOm0pWZHjgHaHa?w=184&h=184&c=7&r=0&o=7&pid=1.7&rm=3"
+      },
+      {
+        name: "Foundation",
+        price: "Rp665.000",
+        img: "https://th.bing.com/th/id/OIP.bhRT8h2lwC7qKeCeWw6ntgHaKC?w=150&h=204&c=7&r=0&o=7&pid=1.7&rm=3"
+      },
+      {
+        name: "Concealer",
+        price: "Rp200.000",
+        img: "https://th.bing.com/th/id/OIP.mpZzFwjwUJkn_KUuBjN00AHaHa?w=212&h=212&c=7&r=0&o=7&pid=1.7&rm=3"
+      },
+      {
+        name: "Tinted Moisturizer",
+        price: "Rp650.000",
+        img: "https://th.bing.com/th/id/OIP.d_zQpm3R2Y5UbAIMNBntlAHaKC?w=194&h=264&c=7&r=0&o=7&pid=1.7&rm=3"
+      }
+    ]
+  },
+
+  time: {
+    title: "Time Phoria Collection",
+    products: [
+      {
+        name: "Cushion",
+        price: "Rp163.984",
+        img: "https://th.bing.com/th/id/OIP.PPdNkUO80_M5vMvsHiwaEAHaHa?w=191&h=192&c=7&r=0&o=7&pid=1.7&rm=3"
+      },
+      {
+        name: "setting spray",
+        price: "Rp150.000",
+        img: "https://th.bing.com/th/id/OIP.MJ3E6xINY_WPNhTmYqUZ_AHaHa?w=192&h=192&c=7&r=0&o=7&pid=1.7&rm=3"
+      },
+      {
+        name: "Eyeliner",
+        price: "Rp150.000",
+        img: "https://th.bing.com/th/id/OIP.SYBV3Z-_NbsgRPWCva-UewHaHa?w=187&h=185&c=7&r=0&o=7&pid=1.7&rm=3"
+      },
+      {
+        name: "Liquid Blush",
+        price: "Rp100.000",
+        img: "https://th.bing.com/th/id/OIP.WJskq6N0aOD4xMG00QuhUgHaHa?w=176&h=180&c=7&r=0&o=7&pid=1.7&rm=3"
+      },
+      {
+        name: "Lip Matte",
+        price: "Rp69.000",
+        img: "https://th.bing.com/th/id/OIP.5kA8kyFJ2vnKKp4QdkXVnwHaHa?w=183&h=184&c=7&r=0&o=7&pid=1.7&rm=3"
+      },
+      {
+        name: "Lip Stain",
+        price: "Rp120.000",
+        img: "https://th.bing.com/th/id/OIP.krXuc2rVaoiMP8ctBdfRmAHaHa?w=174&h=180&c=7&r=0&o=7&pid=1.7&rm=3"
+      }
+    ]
+  }
+};
+
+const productModal = document.getElementById("productModal");
+const checkoutModal = document.getElementById("checkoutModal");
+const productGrid = document.getElementById("productGrid");
+const modalTitle = document.getElementById("modalTitle");
+
+const closeBtn = document.querySelector(".close-btn");
+const closeCheckout = document.querySelector(".close-checkout");
+
+const brandButtons = document.querySelectorAll(".clickable-brand");
+const payments = document.querySelectorAll(".payment");
+
+let selectedPayment = "card";
+
+function openModal(brand) {
+
+  const data = brandData[brand];
+
+  modalTitle.textContent = data.title;
+  productGrid.innerHTML = "";
+
+  data.products.forEach(product => {
+
+    productGrid.innerHTML += `
+      <div class="product-card">
+
+        <img src="${product.img}" alt="${product.name}">
+
+        <h3>${product.name}</h3>
+
+        <p class="price">${product.price}</p>
+
+        <button class="checkout-btn">
+          Checkout
+        </button>
+
+      </div>
+    `;
+  });
+
+  productModal.style.display = "block";
+
+  addCheckoutButtons();
+}
+
+function addCheckoutButtons() {
+
+  const buttons =
+  document.querySelectorAll(".checkout-btn");
+
+  buttons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      productModal.style.display = "none";
+      checkoutModal.style.display = "block";
+    });
+  });
+}
+
+brandButtons.forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const brand =
+    button.dataset.brand;
+
+    openModal(brand);
+  });
+});
+
+
+closeBtn.addEventListener("click", () => {
+  productModal.style.display = "none";
+});
+
+closeCheckout.addEventListener("click", () => {
+  checkoutModal.style.display = "none";
+});
+
+
+payments.forEach(payment => {
+
+  payment.addEventListener("click", () => {
+
+    payments.forEach(p =>
+      p.classList.remove("active")
+    );
+
+    payment.classList.add("active");
+
+    selectedPayment =
+    payment.dataset.method;
+  });
+});
+
+document
+.getElementById("placeOrderBtn")
+.addEventListener("click", () => {
+
+  if(selectedPayment === "cod"){
+
+    document.querySelector(
+  ".checkout-content"
+).innerHTML = `
+
+<div class="thankyou-page">
+
+    <img 
+      src="karina2.jpeg"
+      class="brand-ambassador"
+    >
+    
+    <h2>Thank You!</h2>
+
+     <p>
+    Your order is being processed.<br>
+Please prepare the exact amount of cash according to your total purchase.
+     </p>
+
+    <button id="backHome">
+  Kembali ke Home
+</button>
+
+</div>
+`;
+
+  } else {
+
+    alert(
+      "Pesanan berhasil diproses!"
+    );
+
+    checkoutModal.style.display =
+    "none";
+  }
+});
+
+setTimeout(() => {
+
+  const backBtn =
+  document.getElementById("backHome");
+
+  if(backBtn){
+
+    backBtn.addEventListener("click", () => {
+
+      location.reload();
+    });
+  }
+
+}, 100);
+</script>
+</html>
